@@ -2,6 +2,8 @@ openapi: 3.1.0
 info:
   title: Harmonic Similar Companies API
   version: '1.0.0'
+servers:
+  - url: https://api.harmonic.ai
 paths:
   /search/similar_companies/{id}:
     get:
