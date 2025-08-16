@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: Harmonic Similar Companies API
+  version: '1.0.0'
+paths:
+  /search/similar_companies/{id}:
+    get:
+      operationId: getSimilarCompanies
+      summary: Get similar company URNs from Harmonic
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: size
+          required: false
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: List of similar company URNs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      type: string
+
+  /search/companies:
+    get:
+      operationId: getCompanyProfiles
+      summary: Get company profiles for a list of URNs
+      parameters:
+        - in: query
+          name: urns
+          required: true
+          schema:
+            type: array
+            items:
+              type: string
+            style: form
+            explode: false
+      responses:
+        '200':
+          description: Detailed info about companies
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      type: object
